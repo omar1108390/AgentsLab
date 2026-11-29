@@ -1,8 +1,8 @@
 # DataOnboard AI - start everything with:  docker compose up --build
 # Parallel workers demo:                    docker compose up --build --scale worker=3
 #
+# Dashboard: http://localhost:3000
 # Swagger: backend http://localhost:8080/swagger-ui.html, agent API http://localhost:8000/docs
-# Still to add: frontend (React, :3000).
 
 name: dataonboard
 
@@ -122,6 +122,11 @@ services:
       redis: { condition: service_healthy }
       minio-init: { condition: service_completed_successfully }
       agent-api: { condition: service_started }
+
+  frontend:
+    build: ./frontend
+    ports: ["3000:80"]
+    depends_on: [backend]
 
   ollama:  # optional local LLM:  docker compose --profile ollama up
     image: ollama/ollama:latest

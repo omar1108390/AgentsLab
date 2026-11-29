@@ -14,17 +14,19 @@ generates the files needed to integrate it into a data platform. The full design
 | 3 | Celery workers + Redis queue + FastAPI Agent API + progress events | done, tested end to end in Docker |
 | 4 | Langfuse tracing (agent / tool / LLM spans, trace id per run) | wired in; needs real keys to see traces |
 | 5 | Spring Boot backend: REST API, MinIO storage, result callback, SSE live events | done, tested end to end in Docker |
-| 6 | React dashboard | to do |
+| 6 | React dashboard: sources, upload / API import, live progress, report, review, history | done, tested in Docker |
 | 7-8 | Integration tests, documentation, presentation | to do |
 
 ## Layout
 
 ```
+frontend/        React 19 + Vite dashboard, served by nginx in Docker                 (TypeScript)
 backend/         Spring Boot 4 REST API: sources, analyses, SSE, reports, reviews     (Java 17)
 agent-service/   FastAPI Agent API, Celery task, LangGraph orchestrator, 4 agents   (Python)
 mcp-servers/     3 MCP servers + the data tools they expose (Pandas)                 (Python)
 sample-data/     generate.py -> transactions_clean.csv, transactions_dirty.csv, users.json
-scripts/         e2e_queue_test.py (agent layer only), e2e_backend_test.py (full stack via the REST API)
+scripts/         e2e_queue_test.py (agent layer only), e2e_backend_test.py (full stack via the REST API),
+                 screenshot.py (headless browser screenshots for the report / slides)
 docker-compose.yml
 ```
 
@@ -52,10 +54,13 @@ docker compose up -d --build --scale worker=2
 python scripts/e2e_backend_test.py  # upload, live SSE progress, report, download, review for 3 datasets
 ```
 
+- **Dashboard: http://localhost:3000**
 - Backend Swagger: http://localhost:8080/swagger-ui.html
 - Agent API Swagger: http://localhost:8000/docs
 - MinIO console: http://localhost:9001 (minioadmin / minioadmin)
 - PostgreSQL: `localhost:5433` (host port 5433 so it does not clash with a local PostgreSQL)
+
+Frontend development: `cd frontend && npm install && npm run dev` (http://localhost:5173, proxies `/api` to :8080).
 
 To run the backend outside Docker: `cd backend && ./mvnw spring-boot:run`, and start the workers with
 `BACKEND_URL=http://host.docker.internal:8080 docker compose up -d agent-api worker`.
@@ -66,6 +71,7 @@ To run the backend outside Docker: `cd backend && ./mvnw spring-boot:run`, and s
 .venv/Scripts/python -m pytest mcp-servers/tests
 cd agent-service && ../.venv/Scripts/python -m pytest tests
 cd backend && ./mvnw test            # H2 database, MinIO and Agent API mocked
+cd frontend && npm test              # live-progress state machine
 ```
 
 ## LLM and tracing

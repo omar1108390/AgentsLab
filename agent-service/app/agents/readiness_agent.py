@@ -68,7 +68,10 @@ def issues_and_fixes(schema: dict, quality: dict) -> tuple[list[str], list[str]]
         kind = ("dates" if v["type"] in ("date", "datetime")
                 else "email addresses" if v.get("rule") == "email_format" else f"{v['type']} values")
         issues.append(f"{v['invalid']} invalid {kind} in {col}")
-        fixes.append(f"Fix or set to NULL the invalid {kind} in {col} (the generated SQL loads them as NULL)")
+        if v.get("rule") == "email_format":  # text column: the SQL keeps the value as is
+            fixes.append(f"Correct the invalid {kind} in {col} at the source (they are loaded unchanged)")
+        else:
+            fixes.append(f"Fix or set to NULL the invalid {kind} in {col} (the generated SQL loads them as NULL)")
     for col, v in quality["outliers"]["columns"].items():
         issues.append(f"{v['count']} outliers in {col} (above {v['upper_bound']} or below {v['lower_bound']})")
         fixes.append(f"Confirm with the data owner whether the extreme {col} values are real")
