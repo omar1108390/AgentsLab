@@ -1,0 +1,9 @@
+fastapi>=0.165,<1
+uvicorn[standard]>=0.55,<1
+celery[redis]>=5.7,<6
+redis>=8.2,<9
+langgraph>=1.2,<2
+langfuse>=5.2,<6
+mcp>=2.3,<3
+httpx>=0.29,<1
+pydantic>=2.14,<3

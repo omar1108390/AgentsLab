@@ -1,0 +1,902 @@
+[
+  {
+    "id": 1,
+    "name": "Yanis Dubois",
+    "username": "yanis1",
+    "email": "yanis.dubois1@example.com",
+    "address": {
+      "street": "169 Rue Dubois",
+      "city": "Casablanca",
+      "zipcode": "75485",
+      "geo": {
+        "lat": "45.2792",
+        "lng": "-5.4150"
+      }
+    },
+    "phone": "+33 6 83 50 55 42",
+    "signup_date": "2025-01-23",
+    "is_active": true
+  },
+  {
+    "id": 2,
+    "name": "Sara Haddad",
+    "username": "sara2",
+    "email": "sara.haddad2@example.com",
+    "address": {
+      "street": "75 Rue Haddad",
+      "city": "Paris",
+      "zipcode": "10758",
+      "geo": {
+        "lat": "46.4138",
+        "lng": "-6.7618"
+      }
+    },
+    "phone": "+33 6 95 80 19 55",
+    "signup_date": "2025-03-16",
+    "is_active": true
+  },
+  {
+    "id": 3,
+    "name": "Amina Moreau",
+    "username": "amina3",
+    "email": "amina.moreau3@example.com",
+    "address": {
+      "street": "36 Rue Martin",
+      "city": "Rabat",
+      "zipcode": "61442",
+      "geo": {
+        "lat": "40.9509",
+        "lng": "-7.8364"
+      }
+    },
+    "phone": "+33 6 30 63 87 65",
+    "signup_date": "2023-06-20",
+    "is_active": true
+  },
+  {
+    "id": 4,
+    "name": "Amina Moreau",
+    "username": "amina4",
+    "email": "amina.moreau4@example.com",
+    "address": {
+      "street": "195 Rue Benali",
+      "city": "Rabat",
+      "zipcode": "39880",
+      "geo": {
+        "lat": "49.7370",
+        "lng": "-7.5543"
+      }
+    },
+    "phone": "+33 6 86 18 39 86",
+    "signup_date": "2023-10-30",
+    "is_active": true
+  },
+  {
+    "id": 5,
+    "name": "Yanis Haddad",
+    "username": "yanis5",
+    "email": "yanis.haddad5@example.com",
+    "address": {
+      "street": "94 Rue Benali",
+      "city": "Tangier",
+      "zipcode": "32070",
+      "geo": {
+        "lat": "39.7269",
+        "lng": "0.8064"
+      }
+    },
+    "phone": "+33 6 29 40 81 39",
+    "signup_date": "2024-06-01",
+    "is_active": true
+  },
+  {
+    "id": 6,
+    "name": "Ines Benali",
+    "username": "ines6",
+    "email": "ines.benali6@example.com",
+    "address": {
+      "street": "195 Rue Dubois",
+      "city": "Rabat",
+      "zipcode": "94195",
+      "geo": {
+        "lat": "37.8597",
+        "lng": "-5.3760"
+      }
+    },
+    "phone": "+33 6 86 84 85 44",
+    "signup_date": "2023-06-08",
+    "is_active": true
+  },
+  {
+    "id": 7,
+    "name": "Maya Moreau",
+    "username": "maya7",
+    "email": "maya.moreau7_at_example.com",
+    "address": {
+      "street": "189 Rue Benali",
+      "city": "Paris",
+      "zipcode": "39460",
+      "geo": {
+        "lat": "49.7068",
+        "lng": "-0.5907"
+      }
+    },
+    "phone": "+33 6 91 42 22 46",
+    "signup_date": "2024-07-23",
+    "is_active": true
+  },
+  {
+    "id": 8,
+    "name": "Yanis Haddad",
+    "username": "yanis8",
+    "email": "yanis.haddad8@example.com",
+    "address": {
+      "street": "152 Rue Benali",
+      "city": "Marseille",
+      "zipcode": "51854",
+      "geo": {
+        "lat": "46.2428",
+        "lng": "-4.0114"
+      }
+    },
+    "phone": "+33 6 17 44 95 75",
+    "signup_date": "2025-05-25",
+    "is_active": true
+  },
+  {
+    "id": 9,
+    "name": "Leo Moreau",
+    "username": "leo9",
+    "email": "leo.moreau9@example.com",
+    "address": {
+      "street": "150 Rue Benali",
+      "city": "Lyon",
+      "zipcode": "25455",
+      "geo": {
+        "lat": "41.1419",
+        "lng": "6.4035"
+      }
+    },
+    "phone": "+33 6 69 72 31 23",
+    "signup_date": "2023-03-02",
+    "is_active": true
+  },
+  {
+    "id": 10,
+    "name": "Adam El Idrissi",
+    "username": "adam10",
+    "email": "adam.elidrissi10@example.com",
+    "address": {
+      "street": "74 Rue El Idrissi",
+      "city": "Rabat",
+      "zipcode": "85024",
+      "geo": {
+        "lat": "43.8174",
+        "lng": "0.2240"
+      }
+    },
+    "phone": "+33 6 98 19 70 25",
+    "signup_date": "2024-05-11",
+    "is_active": true
+  },
+  {
+    "id": 11,
+    "name": "Amina Benali",
+    "username": "amina11",
+    "email": "amina.benali11@example.com",
+    "address": {
+      "street": "52 Rue El Idrissi",
+      "city": "Lyon",
+      "zipcode": "61705",
+      "geo": {
+        "lat": "40.5575",
+        "lng": "6.0140"
+      }
+    },
+    "phone": null,
+    "signup_date": "2024-12-05",
+    "is_active": true
+  },
+  {
+    "id": 12,
+    "name": "Maya Rossi",
+    "username": "maya12",
+    "email": "maya.rossi12@example.com",
+    "address": {
+      "street": "85 Rue Lopez",
+      "city": "Paris",
+      "zipcode": "72765",
+      "geo": {
+        "lat": "35.8754",
+        "lng": "-4.9935"
+      }
+    },
+    "phone": "+33 6 58 61 58 10",
+    "signup_date": "2024-03-29",
+    "is_active": false
+  },
+  {
+    "id": 13,
+    "name": "Lina Rossi",
+    "username": "lina13",
+    "email": "lina.rossi13@example.com",
+    "address": {
+      "street": "187 Rue Benali",
+      "city": "Lyon",
+      "zipcode": "71599",
+      "geo": {
+        "lat": "35.2663",
+        "lng": "-7.3364"
+      }
+    },
+    "phone": "+33 6 81 23 79 10",
+    "signup_date": "2023-07-17",
+    "is_active": true
+  },
+  {
+    "id": 14,
+    "name": "Omar Dubois",
+    "username": "omar14",
+    "email": "omar.dubois14@example.com",
+    "address": {
+      "street": "129 Rue Haddad",
+      "city": "Lyon",
+      "zipcode": "27400",
+      "geo": {
+        "lat": "45.8103",
+        "lng": "2.2109"
+      }
+    },
+    "phone": "+33 6 84 90 46 10",
+    "signup_date": "2023-11-10",
+    "is_active": true
+  },
+  {
+    "id": 15,
+    "name": "Yanis Moreau",
+    "username": "yanis15",
+    "email": "yanis.moreau15@example.com",
+    "address": {
+      "street": "30 Rue Rossi",
+      "city": "Casablanca",
+      "zipcode": "27921",
+      "geo": {
+        "lat": "37.9185",
+        "lng": "3.9348"
+      }
+    },
+    "phone": "+33 6 52 71 66 57",
+    "signup_date": "2023-05-16",
+    "is_active": true
+  },
+  {
+    "id": 16,
+    "name": "Lina Rossi",
+    "username": "lina16",
+    "email": "lina.rossi16@example.com",
+    "address": {
+      "street": "144 Rue El Idrissi",
+      "city": "Marseille",
+      "zipcode": "16726",
+      "geo": {
+        "lat": "34.3406",
+        "lng": "3.3302"
+      }
+    },
+    "phone": "+33 6 64 35 61 70",
+    "signup_date": "2024-06-19",
+    "is_active": false
+  },
+  {
+    "id": 17,
+    "name": "Noah Haddad",
+    "username": "noah17",
+    "email": "noah.haddad17@example.com",
+    "address": {
+      "street": "67 Rue Martin",
+      "city": "Paris",
+      "zipcode": "54342",
+      "geo": {
+        "lat": "34.8821",
+        "lng": "-3.0615"
+      }
+    },
+    "phone": "+33 6 44 30 88 75",
+    "signup_date": "2023-08-24",
+    "is_active": true
+  },
+  {
+    "id": 18,
+    "name": "Yanis Benali",
+    "username": "yanis18",
+    "email": "yanis.benali18@example.com",
+    "address": {
+      "street": "54 Rue Moreau",
+      "city": "Paris",
+      "zipcode": "88566",
+      "geo": {
+        "lat": "37.3339",
+        "lng": "3.3289"
+      }
+    },
+    "phone": "+33 6 60 15 76 93",
+    "signup_date": "2024-07-04",
+    "is_active": true
+  },
+  {
+    "id": 19,
+    "name": "Yanis Haddad",
+    "username": "yanis19",
+    "email": "yanis.haddad19@example.com",
+    "address": {
+      "street": "154 Rue Lopez",
+      "city": "Paris",
+      "zipcode": "48047",
+      "geo": {
+        "lat": "44.0963",
+        "lng": "-9.4565"
+      }
+    },
+    "phone": "+33 6 20 42 89 87",
+    "signup_date": "2024-05-15",
+    "is_active": true
+  },
+  {
+    "id": 20,
+    "name": "Ines Lopez",
+    "username": "ines20",
+    "email": "ines.lopez20@example.com",
+    "address": {
+      "street": "85 Rue El Idrissi",
+      "city": "Tangier",
+      "zipcode": "74152",
+      "geo": {
+        "lat": "34.0341",
+        "lng": "5.6497"
+      }
+    },
+    "phone": "+33 6 67 69 14 45",
+    "signup_date": "2025-02-18",
+    "is_active": true
+  },
+  {
+    "id": 21,
+    "name": "Omar Benali",
+    "username": "omar21",
+    "email": "omar.benali21@example.com",
+    "address": {
+      "street": "148 Rue Rossi",
+      "city": "Rabat",
+      "zipcode": "79993",
+      "geo": {
+        "lat": "31.3570",
+        "lng": "-4.4195"
+      }
+    },
+    "phone": "+33 6 59 53 83 71",
+    "signup_date": "2024-04-06",
+    "is_active": true
+  },
+  {
+    "id": 22,
+    "name": "Lina Martin",
+    "username": "lina22",
+    "email": "lina.martin22@example.com",
+    "address": {
+      "street": "200 Rue Benali",
+      "city": "Tangier",
+      "zipcode": "36289",
+      "geo": {
+        "lat": "45.4663",
+        "lng": "-5.4853"
+      }
+    },
+    "phone": null,
+    "signup_date": "2023-12-18",
+    "is_active": true
+  },
+  {
+    "id": 23,
+    "name": "Lina Martin",
+    "username": "lina23",
+    "email": "lina.martin23_at_example.com",
+    "address": {
+      "street": "14 Rue Benali",
+      "city": "Lyon",
+      "zipcode": "24353",
+      "geo": {
+        "lat": "44.1152",
+        "lng": "-1.0556"
+      }
+    },
+    "phone": "+33 6 50 64 89 91",
+    "signup_date": "2023-10-12",
+    "is_active": true
+  },
+  {
+    "id": 24,
+    "name": "Amina Lopez",
+    "username": "amina24",
+    "email": "amina.lopez24@example.com",
+    "address": {
+      "street": "183 Rue Haddad",
+      "city": "Casablanca",
+      "zipcode": "99745",
+      "geo": {
+        "lat": "40.0572",
+        "lng": "4.2739"
+      }
+    },
+    "phone": "+33 6 68 94 68 18",
+    "signup_date": "2024-11-24",
+    "is_active": true
+  },
+  {
+    "id": 25,
+    "name": "Omar Martin",
+    "username": "omar25",
+    "email": "omar.martin25@example.com",
+    "address": {
+      "street": "100 Rue Moreau",
+      "city": "Marseille",
+      "zipcode": "70633",
+      "geo": {
+        "lat": "33.6208",
+        "lng": "-2.6168"
+      }
+    },
+    "phone": "+33 6 49 18 25 14",
+    "signup_date": "2023-09-28",
+    "is_active": true
+  },
+  {
+    "id": 26,
+    "name": "Noah Lopez",
+    "username": "noah26",
+    "email": "noah.lopez26@example.com",
+    "address": {
+      "street": "143 Rue Rossi",
+      "city": "Rabat",
+      "zipcode": "24467",
+      "geo": {
+        "lat": "48.8178",
+        "lng": "-3.0694"
+      }
+    },
+    "phone": "+33 6 71 98 30 80",
+    "signup_date": "2025-05-01",
+    "is_active": false
+  },
+  {
+    "id": 27,
+    "name": "Sara Martin",
+    "username": "sara27",
+    "email": "sara.martin27@example.com",
+    "address": {
+      "street": "43 Rue Lopez",
+      "city": "Marseille",
+      "zipcode": "91761",
+      "geo": {
+        "lat": "42.8268",
+        "lng": "-0.3875"
+      }
+    },
+    "phone": "+33 6 56 93 31 43",
+    "signup_date": "2024-08-14",
+    "is_active": true
+  },
+  {
+    "id": 28,
+    "name": "Omar Martin",
+    "username": "omar28",
+    "email": "omar.martin28@example.com",
+    "address": {
+      "street": "160 Rue Rossi",
+      "city": "Casablanca",
+      "zipcode": "93646",
+      "geo": {
+        "lat": "40.5966",
+        "lng": "-8.2014"
+      }
+    },
+    "phone": "+33 6 99 54 96 81",
+    "signup_date": "2025-03-08",
+    "is_active": true
+  },
+  {
+    "id": 29,
+    "name": "Noah Dubois",
+    "username": "noah29",
+    "email": "noah.dubois29@example.com",
+    "address": {
+      "street": "120 Rue Dubois",
+      "city": "Casablanca",
+      "zipcode": "46451",
+      "geo": {
+        "lat": "34.2901",
+        "lng": "6.1856"
+      }
+    },
+    "phone": "+33 6 36 25 77 51",
+    "signup_date": "2024-01-13",
+    "is_active": true
+  },
+  {
+    "id": 30,
+    "name": "Adam Benali",
+    "username": "adam30",
+    "email": "adam.benali30@example.com",
+    "address": {
+      "street": "127 Rue Martin",
+      "city": "Rabat",
+      "zipcode": "91560",
+      "geo": {
+        "lat": "46.6922",
+        "lng": "-5.4052"
+      }
+    },
+    "phone": "+33 6 22 44 49 10",
+    "signup_date": "2023-01-05",
+    "is_active": false
+  },
+  {
+    "id": 31,
+    "name": "Ines Benali",
+    "username": "ines31",
+    "email": "ines.benali31@example.com",
+    "address": {
+      "street": "114 Rue Moreau",
+      "city": "Rabat",
+      "zipcode": "15916",
+      "geo": {
+        "lat": "32.9799",
+        "lng": "3.9361"
+      }
+    },
+    "phone": "+33 6 25 16 64 49",
+    "signup_date": "2025-03-05",
+    "is_active": false
+  },
+  {
+    "id": 32,
+    "name": "Omar Lopez",
+    "username": "omar32",
+    "email": "omar.lopez32@example.com",
+    "address": {
+      "street": "41 Rue Rossi",
+      "city": "Marseille",
+      "zipcode": "31145",
+      "geo": {
+        "lat": "33.5293",
+        "lng": "0.1127"
+      }
+    },
+    "phone": "+33 6 94 52 49 29",
+    "signup_date": "2024-04-09",
+    "is_active": true
+  },
+  {
+    "id": 33,
+    "name": "Ines El Idrissi",
+    "username": "ines33",
+    "email": "ines.elidrissi33@example.com",
+    "address": {
+      "street": "151 Rue Lopez",
+      "city": "Marseille",
+      "zipcode": "88539",
+      "geo": {
+        "lat": "32.9840",
+        "lng": "5.5483"
+      }
+    },
+    "phone": null,
+    "signup_date": "2023-04-28",
+    "is_active": true
+  },
+  {
+    "id": 34,
+    "name": "Omar Lopez",
+    "username": "omar34",
+    "email": "omar.lopez34@example.com",
+    "address": {
+      "street": "177 Rue Dubois",
+      "city": "Rabat",
+      "zipcode": "63459",
+      "geo": {
+        "lat": "42.6214",
+        "lng": "5.7867"
+      }
+    },
+    "phone": "+33 6 45 67 56 75",
+    "signup_date": "2025-05-05",
+    "is_active": true
+  },
+  {
+    "id": 35,
+    "name": "Maya Dubois",
+    "username": "maya35",
+    "email": "maya.dubois35@example.com",
+    "address": {
+      "street": "171 Rue Lopez",
+      "city": "Casablanca",
+      "zipcode": "17843",
+      "geo": {
+        "lat": "46.7902",
+        "lng": "-4.1929"
+      }
+    },
+    "phone": "+33 6 85 99 28 55",
+    "signup_date": "2024-10-25",
+    "is_active": true
+  },
+  {
+    "id": 36,
+    "name": "Amina Rossi",
+    "username": "amina36",
+    "email": "amina.rossi36@example.com",
+    "address": {
+      "street": "178 Rue Lopez",
+      "city": "Rabat",
+      "zipcode": "25777",
+      "geo": {
+        "lat": "41.1649",
+        "lng": "-6.4893"
+      }
+    },
+    "phone": "+33 6 61 10 91 23",
+    "signup_date": "2024-05-01",
+    "is_active": true
+  },
+  {
+    "id": 37,
+    "name": "Yanis Benali",
+    "username": "yanis37",
+    "email": "yanis.benali37@example.com",
+    "address": {
+      "street": "66 Rue Benali",
+      "city": "Paris",
+      "zipcode": "55900",
+      "geo": {
+        "lat": "37.5404",
+        "lng": "4.2788"
+      }
+    },
+    "phone": "+33 6 15 47 25 35",
+    "signup_date": "2023-04-12",
+    "is_active": true
+  },
+  {
+    "id": 38,
+    "name": "Lina Lopez",
+    "username": "lina38",
+    "email": "lina.lopez38@example.com",
+    "address": {
+      "street": "120 Rue Moreau",
+      "city": "Paris",
+      "zipcode": "72953",
+      "geo": {
+        "lat": "45.5282",
+        "lng": "-9.9892"
+      }
+    },
+    "phone": "+33 6 24 29 67 83",
+    "signup_date": "2024-12-24",
+    "is_active": true
+  },
+  {
+    "id": 39,
+    "name": "Adam Martin",
+    "username": "adam39",
+    "email": "adam.martin39@example.com",
+    "address": {
+      "street": "113 Rue Rossi",
+      "city": "Paris",
+      "zipcode": "52702",
+      "geo": {
+        "lat": "30.1854",
+        "lng": "5.7202"
+      }
+    },
+    "phone": "+33 6 47 32 99 68",
+    "signup_date": "2023-06-11",
+    "is_active": true
+  },
+  {
+    "id": 40,
+    "name": "Omar Benali",
+    "username": "omar40",
+    "email": "omar.benali40@example.com",
+    "address": {
+      "street": "177 Rue El Idrissi",
+      "city": "Paris",
+      "zipcode": "77072",
+      "geo": {
+        "lat": "40.9552",
+        "lng": "-8.1875"
+      }
+    },
+    "phone": "+33 6 62 69 60 27",
+    "signup_date": "2025-06-04",
+    "is_active": false
+  },
+  {
+    "id": 41,
+    "name": "Adam Benali",
+    "username": "adam41",
+    "email": "adam.benali41@example.com",
+    "address": {
+      "street": "37 Rue Moreau",
+      "city": "Lyon",
+      "zipcode": "42319",
+      "geo": {
+        "lat": "49.0151",
+        "lng": "-2.8672"
+      }
+    },
+    "phone": "+33 6 39 83 18 50",
+    "signup_date": "2024-06-06",
+    "is_active": true
+  },
+  {
+    "id": 42,
+    "name": "Lina El Idrissi",
+    "username": "lina42",
+    "email": "lina.elidrissi42@example.com",
+    "address": {
+      "street": "124 Rue Haddad",
+      "city": "Lyon",
+      "zipcode": "64859",
+      "geo": {
+        "lat": "31.0836",
+        "lng": "-4.9103"
+      }
+    },
+    "phone": "+33 6 69 75 30 93",
+    "signup_date": "2023-02-15",
+    "is_active": true
+  },
+  {
+    "id": 43,
+    "name": "Lina Benali",
+    "username": "lina43",
+    "email": "lina.benali43@example.com",
+    "address": {
+      "street": "101 Rue Martin",
+      "city": "Lyon",
+      "zipcode": "55995",
+      "geo": {
+        "lat": "30.6563",
+        "lng": "4.6365"
+      }
+    },
+    "phone": "+33 6 60 18 40 42",
+    "signup_date": "2023-01-31",
+    "is_active": true
+  },
+  {
+    "id": 44,
+    "name": "Adam Dubois",
+    "username": "adam44",
+    "email": "adam.dubois44@example.com",
+    "address": {
+      "street": "24 Rue Haddad",
+      "city": "Paris",
+      "zipcode": "98082",
+      "geo": {
+        "lat": "31.1085",
+        "lng": "4.6509"
+      }
+    },
+    "phone": null,
+    "signup_date": "2024-03-18",
+    "is_active": true
+  },
+  {
+    "id": 45,
+    "name": "Lina Rossi",
+    "username": "lina45",
+    "email": "lina.rossi45@example.com",
+    "address": {
+      "street": "83 Rue El Idrissi",
+      "city": "Tangier",
+      "zipcode": "10557",
+      "geo": {
+        "lat": "36.4864",
+        "lng": "3.2459"
+      }
+    },
+    "phone": "+33 6 32 45 30 90",
+    "signup_date": "2024-10-29",
+    "is_active": false
+  },
+  {
+    "id": 46,
+    "name": "Lina El Idrissi",
+    "username": "lina46",
+    "email": "lina.elidrissi46@example.com",
+    "address": {
+      "street": "57 Rue Moreau",
+      "city": "Paris",
+      "zipcode": "31845",
+      "geo": {
+        "lat": "48.9010",
+        "lng": "-0.9896"
+      }
+    },
+    "phone": "+33 6 65 19 69 80",
+    "signup_date": "2024-11-12",
+    "is_active": false
+  },
+  {
+    "id": 47,
+    "name": "Maya Martin",
+    "username": "maya47",
+    "email": "maya.martin47@example.com",
+    "address": {
+      "street": "62 Rue Benali",
+      "city": "Lyon",
+      "zipcode": "69386",
+      "geo": {
+        "lat": "34.4870",
+        "lng": "-7.9166"
+      }
+    },
+    "phone": "+33 6 58 66 81 93",
+    "signup_date": "2024-07-27",
+    "is_active": true
+  },
+  {
+    "id": 48,
+    "name": "Noah Moreau",
+    "username": "noah48",
+    "email": "noah.moreau48@example.com",
+    "address": {
+      "street": "96 Rue Haddad",
+      "city": "Rabat",
+      "zipcode": "24445",
+      "geo": {
+        "lat": "36.3061",
+        "lng": "-9.4569"
+      }
+    },
+    "phone": "+33 6 11 54 95 56",
+    "signup_date": "2024-05-24",
+    "is_active": false
+  },
+  {
+    "id": 49,
+    "name": "Sara Moreau",
+    "username": "sara49",
+    "email": "sara.moreau49@example.com",
+    "address": {
+      "street": "10 Rue Rossi",
+      "city": "Marseille",
+      "zipcode": "74580",
+      "geo": {
+        "lat": "47.7897",
+        "lng": "-5.1951"
+      }
+    },
+    "phone": "+33 6 21 26 34 53",
+    "signup_date": "2024-11-20",
+    "is_active": true
+  },
+  {
+    "id": 50,
+    "name": "Maya Rossi",
+    "username": "maya50",
+    "email": "maya.rossi50@example.com",
+    "address": {
+      "street": "168 Rue Haddad",
+      "city": "Lyon",
+      "zipcode": "83572",
+      "geo": {
+        "lat": "37.9429",
+        "lng": "-7.2916"
+      }
+    },
+    "phone": "+33 6 61 41 50 65",
+    "signup_date": "2023-01-26",
+    "is_active": false
+  }
+]

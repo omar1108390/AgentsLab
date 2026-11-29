@@ -1,0 +1,116 @@
+# DataOnboard AI - start everything with:  docker compose up --build
+# Parallel workers demo:                    docker compose up --build --scale worker=3
+#
+# Services still to add (next phases): backend (Spring Boot, :8080), frontend (React, :3000).
+
+name: dataonboard
+
+x-agent-env: &agent-env
+  REDIS_URL: redis://redis:6379/0
+  BACKEND_URL: ${BACKEND_URL:-}
+  INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-change-me}
+  LLM_PROVIDER: ${LLM_PROVIDER:-none}
+  LLM_MODEL: ${LLM_MODEL:-}
+  GROQ_API_KEY: ${GROQ_API_KEY:-}
+  OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+  LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+  LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+  LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+  LANGFUSE_PROJECT_ID: ${LANGFUSE_PROJECT_ID:-}
+  MCP_INSPECTION_URL: http://mcp-servers:8101/mcp
+  MCP_QUALITY_URL: http://mcp-servers:8102/mcp
+  MCP_PREPARATION_URL: http://mcp-servers:8103/mcp
+  TASK_TIME_LIMIT: ${TASK_TIME_LIMIT:-300}
+  WORKER_CONCURRENCY: ${WORKER_CONCURRENCY:-2}
+
+x-minio-env: &minio-env
+  MINIO_ENDPOINT: http://minio:9000
+  MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-minioadmin}
+  MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin}
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]   # AOF: queued jobs survive a restart
+    ports: ["6379:6379"]
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: dataonboard
+      POSTGRES_USER: ${POSTGRES_USER:-dataonboard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dataonboard}
+    ports: ["5432:5432"]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dataonboard}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    # MinIO no longer publishes images on Docker Hub / quay.io; Chainguard's build is S3-identical
+    image: cgr.dev/chainguard/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    user: "0"  # the image runs as uid 65532, which cannot write to a fresh named volume
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [minio-data:/data]
+
+  minio-init:  # waits for MinIO, creates the bucket, then exits
+    build: ./mcp-servers
+    command: ["python", "init_bucket.py"]
+    environment:
+      <<: *minio-env
+      MINIO_BUCKET: ${MINIO_BUCKET:-dataonboard}
+    depends_on: [minio]
+    restart: "no"
+
+  mcp-servers:
+    build: ./mcp-servers
+    environment: *minio-env
+    depends_on:
+      minio-init: { condition: service_completed_successfully }
+    expose: ["8101", "8102", "8103"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; [socket.create_connection(('localhost', p), 2) for p in (8101, 8102, 8103)]"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  agent-api:
+    build: ./agent-service
+    environment: *agent-env
+    ports: ["8000:8000"]
+    depends_on:
+      redis: { condition: service_healthy }
+      mcp-servers: { condition: service_healthy }
+
+  worker:
+    build: ./agent-service
+    command: ["celery", "-A", "app.celery_app", "worker", "--loglevel=info", "-Q", "onboarding"]
+    environment: *agent-env
+    depends_on:
+      redis: { condition: service_healthy }
+      mcp-servers: { condition: service_healthy }
+    stop_grace_period: 30s
+
+  ollama:  # optional local LLM:  docker compose --profile ollama up
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    ports: ["11434:11434"]
+    volumes: [ollama-data:/root/.ollama]
+
+volumes:
+  redis-data:
+  postgres-data:
+  minio-data:
+  ollama-data:
