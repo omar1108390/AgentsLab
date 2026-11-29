@@ -145,3 +145,35 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 550;
 }
 .tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ---------- progress stepper */
+.stepper { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 8px; }
+.step::before {
+  content: ""; position: absolute; top: 17px; left: calc(-50% + 22px); right: calc(50% + 22px);
+  height: 2px; background: var(--border);
+}
+.step:first-child::before { display: none; }
+.step.done::before, .step.running::before, .step.failed::before { background: var(--accent); }
+.step-marker {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+  border: 2px solid var(--border); background: var(--surface); color: var(--faint); font-size: 0.95rem; z-index: 1;
+}
+.step.running .step-marker { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.step.done .step-marker { border-color: var(--ok); background: var(--ok); color: #fff; }
+.step.failed .step-marker { border-color: var(--bad); background: var(--bad); color: #fff; }
+.step-text { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; font-size: 0.88rem; }
+.step-text span { color: var(--muted); }
+.step-text .step-time { color: var(--faint); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.step.running .step-time { color: var(--accent); font-weight: 600; }
+.spinner {
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent-soft); border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 720px) {
+  .stepper { grid-template-columns: 1fr; gap: 14px; }
+  .step { flex-direction: row; text-align: left; gap: 12px; }
+  .step::before { display: none; }
+  .step-text { margin-top: 0; }
+}
