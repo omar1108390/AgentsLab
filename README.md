@@ -13,17 +13,18 @@ generates the files needed to integrate it into a data platform. The full design
 | 2 | 4 agents + LangGraph orchestrator + readiness formula + CLI | done, tested |
 | 3 | Celery workers + Redis queue + FastAPI Agent API + progress events | done, tested end to end in Docker |
 | 4 | Langfuse tracing (agent / tool / LLM spans, trace id per run) | wired in; needs real keys to see traces |
-| 5 | Spring Boot backend (REST, SSE, persistence, callback endpoint) | to do |
+| 5 | Spring Boot backend: REST API, MinIO storage, result callback, SSE live events | done, tested end to end in Docker |
 | 6 | React dashboard | to do |
 | 7-8 | Integration tests, documentation, presentation | to do |
 
 ## Layout
 
 ```
+backend/         Spring Boot 4 REST API: sources, analyses, SSE, reports, reviews     (Java 17)
 agent-service/   FastAPI Agent API, Celery task, LangGraph orchestrator, 4 agents   (Python)
 mcp-servers/     3 MCP servers + the data tools they expose (Pandas)                 (Python)
 sample-data/     generate.py -> transactions_clean.csv, transactions_dirty.csv, users.json
-scripts/         e2e_queue_test.py: end-to-end test of the asynchronous layer
+scripts/         e2e_queue_test.py (agent layer only), e2e_backend_test.py (full stack via the REST API)
 docker-compose.yml
 ```
 
@@ -43,22 +44,28 @@ The CLI starts the MCP servers itself (stdio), runs the 4 agents, prints the rep
 artifacts (`schema.json`, `create_table.sql`, `ingestion_config.json`, `data_dictionary.md`,
 `quality_report.md`).
 
-### 2. Docker (queue + workers)
+### 2. Docker (everything)
 
 ```bash
-cp .env.example .env              # optional: LLM and Langfuse keys
+cp .env.example .env                # optional: LLM and Langfuse keys
 docker compose up -d --build --scale worker=2
-python scripts/e2e_queue_test.py  # uploads the samples to MinIO, queues 3 runs, prints live events
+python scripts/e2e_backend_test.py  # upload, live SSE progress, report, download, review for 3 datasets
 ```
 
+- Backend Swagger: http://localhost:8080/swagger-ui.html
 - Agent API Swagger: http://localhost:8000/docs
 - MinIO console: http://localhost:9001 (minioadmin / minioadmin)
+- PostgreSQL: `localhost:5433` (host port 5433 so it does not clash with a local PostgreSQL)
+
+To run the backend outside Docker: `cd backend && ./mvnw spring-boot:run`, and start the workers with
+`BACKEND_URL=http://host.docker.internal:8080 docker compose up -d agent-api worker`.
 
 ### 3. Tests
 
 ```bash
 .venv/Scripts/python -m pytest mcp-servers/tests
 cd agent-service && ../.venv/Scripts/python -m pytest tests
+cd backend && ./mvnw test            # H2 database, MinIO and Agent API mocked
 ```
 
 ## LLM and tracing
@@ -68,7 +75,22 @@ cd agent-service && ../.venv/Scripts/python -m pytest tests
 - Langfuse is on when `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set. Set `LANGFUSE_PROJECT_ID`
   to get trace links without an extra API call. If Langfuse is unreachable, runs continue normally.
 
-## Contract for the Spring Boot backend (Phase 5)
+## Main REST API (Spring Boot, :8080)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/sources/upload` | Upload a CSV / JSON file (multipart `file`, optional `name`) |
+| POST | `/api/sources/from-api` | `{"name", "url"}`: import JSON from an external REST API |
+| GET | `/api/sources`, `/api/sources/{id}` | List / get sources (with their latest run) |
+| POST | `/api/sources/{id}/analyze` | Queue the analysis: `202 {"runId", "status": "QUEUED"}` |
+| GET | `/api/sources/{id}/events` | **SSE**: `status` event first, then the worker events below |
+| GET | `/api/sources/{id}/status` | Current status and step (SSE fallback) |
+| GET | `/api/sources/{id}/report` | Schema, quality, readiness, agent timings, artifacts, trace link |
+| GET | `/api/sources/{id}/artifacts`, `/api/artifacts/{id}/download` | Generated files |
+| POST | `/api/sources/{id}/review` | `{"decision": "APPROVED" or "REJECTED", "comment"}` |
+| GET | `/api/sources/{id}/runs`, `/api/sources/{id}/reviews` | History |
+
+## Contract between the backend and the agent layer
 
 **Enqueue:** `POST http://agent-api:8000/agents/run`
 ```json

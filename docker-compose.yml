@@ -1,13 +1,14 @@
 # DataOnboard AI - start everything with:  docker compose up --build
 # Parallel workers demo:                    docker compose up --build --scale worker=3
 #
-# Services still to add (next phases): backend (Spring Boot, :8080), frontend (React, :3000).
+# Swagger: backend http://localhost:8080/swagger-ui.html, agent API http://localhost:8000/docs
+# Still to add: frontend (React, :3000).
 
 name: dataonboard
 
 x-agent-env: &agent-env
   REDIS_URL: redis://redis:6379/0
-  BACKEND_URL: ${BACKEND_URL:-}
+  BACKEND_URL: ${BACKEND_URL:-http://backend:8080}
   INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-change-me}
   LLM_PROVIDER: ${LLM_PROVIDER:-none}
   LLM_MODEL: ${LLM_MODEL:-}
@@ -102,6 +103,25 @@ services:
       redis: { condition: service_healthy }
       mcp-servers: { condition: service_healthy }
     stop_grace_period: 30s
+
+  backend:
+    build: ./backend
+    environment:
+      <<: *minio-env
+      DB_URL: jdbc:postgresql://postgres:5432/dataonboard
+      POSTGRES_USER: ${POSTGRES_USER:-dataonboard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dataonboard}
+      REDIS_URL: redis://redis:6379/0
+      AGENT_API_URL: http://agent-api:8000
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-change-me}
+      MINIO_BUCKET: ${MINIO_BUCKET:-dataonboard}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+    ports: ["8080:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+      agent-api: { condition: service_started }
 
   ollama:  # optional local LLM:  docker compose --profile ollama up
     image: ollama/ollama:latest
