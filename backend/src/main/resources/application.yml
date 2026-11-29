@@ -1,0 +1,52 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: dataonboard-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/dataonboard}
+    username: ${POSTGRES_USER:dataonboard}
+    password: ${POSTGRES_PASSWORD:dataonboard}
+  jpa:
+    hibernate:
+      ddl-auto: update        # academic project: schema generated from the entities
+    open-in-view: false
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379/0}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 51MB
+  mvc:
+    async:
+      request-timeout: -1     # SSE streams stay open; SseEmitter has its own timeout
+
+app:
+  agent-api-url: ${AGENT_API_URL:http://localhost:8000}
+  internal-token: ${INTERNAL_API_TOKEN:change-me}
+  events-channel: ${EVENTS_CHANNEL:dataonboard:events}
+  cors-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:5173}
+  max-upload-bytes: 52428800
+  api-import-timeout-seconds: 20
+  sse-timeout-minutes: 30
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin}
+    bucket: ${MINIO_BUCKET:dataonboard}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  paths-to-exclude: /internal/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
