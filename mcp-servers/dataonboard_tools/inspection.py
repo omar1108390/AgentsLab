@@ -203,7 +203,10 @@ def profile_dataset(file_path: str) -> dict[str, Any]:
         if info["type"] in ("integer", "decimal"):
             nums = pd.to_numeric(non_null, errors="coerce").dropna()
             if len(nums):
-                entry.update(min=_num(nums.min()), max=_num(nums.max()), mean=_num(nums.mean()),
+                lo, hi = _num(nums.min()), _num(nums.max())
+                if info["type"] == "integer":  # 100000, not 100000.0
+                    lo, hi = int(lo), int(hi)
+                entry.update(min=lo, max=hi, mean=_num(nums.mean()),
                              median=_num(nums.median()), std=_num(nums.std()))
         elif info["type"] in ("date", "datetime"):
             dts = parse_datetimes(non_null).dropna()

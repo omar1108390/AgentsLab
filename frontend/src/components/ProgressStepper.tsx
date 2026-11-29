@@ -8,13 +8,15 @@ const INFO: Record<Agent, { title: string; text: string }> = {
   preparation: { title: "Preparation Agent", text: "SQL, config and documentation" },
 };
 
-export default function ProgressStepper({ live }: { live: LiveState }) {
+/** `durations` (from the report) fill in step times after a page reload, when no live event carried them. */
+export default function ProgressStepper({ live, durations }: { live: LiveState; durations?: Partial<Record<Agent, number | null>> }) {
   const queued = live.runStatus === "QUEUED";
   return (
     <div>
       <ol className="stepper" aria-label="Analysis progress">
         {AGENTS.map((a, i) => {
           const step = live.steps[a];
+          const ms = step.durationMs ?? (step.state === "done" ? durations?.[a] : undefined);
           return (
             <li key={a} className={`step ${step.state}`} aria-current={step.state === "running" ? "step" : undefined}>
               <div className="step-marker" aria-hidden>
@@ -24,7 +26,7 @@ export default function ProgressStepper({ live }: { live: LiveState }) {
                 <strong>{INFO[a].title}</strong>
                 <span>{INFO[a].text}</span>
                 <span className="step-time">
-                  {step.state === "running" ? "Running…" : step.state === "done" ? formatMs(step.durationMs) :
+                  {step.state === "running" ? "Running…" : step.state === "done" ? formatMs(ms) :
                     step.state === "failed" ? "Failed" : queued ? "Waiting for a worker" : "Pending"}
                 </span>
               </div>

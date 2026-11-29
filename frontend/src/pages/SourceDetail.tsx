@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { api, formatBytes, formatDate, formatMs, type Source, type SourceStatus } from "../api/client";
+import { api, ApiError, formatBytes, formatDate, formatMs, type Report, type Review, type Run, type Source, type SourceStatus } from "../api/client";
+import ArtifactList from "../components/ArtifactList";
+import QualityPanel from "../components/QualityPanel";
+import ReviewPanel from "../components/ReviewPanel";
+import RunHistory from "../components/RunHistory";
+import SchemaTable from "../components/SchemaTable";
+import ScoreCard from "../components/ScoreCard";
 import ProgressStepper from "../components/ProgressStepper";
 import StatusBadge from "../components/StatusBadge";
 import { useRunEvents } from "../hooks/useRunEvents";
 
 const CAN_ANALYZE: SourceStatus[] = ["UPLOADED", "FAILED", "REJECTED", "AWAITING_REVIEW"];
+const TABS = ["Quality", "Schema", "Artifacts", "History"] as const;
+type Tab = (typeof TABS)[number];
 
 export default function SourceDetail() {
   const id = Number(useParams().id);
@@ -13,10 +21,19 @@ export default function SourceDetail() {
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  const [report, setReport] = useState<Report | null>(null);
+  const [runs, setRuns] = useState<Run[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [tab, setTab] = useState<Tab>("Quality");
   const { live, local } = useRunEvents(id);
 
   const load = useCallback(() => {
     api.getSource(id).then(setSource).catch((e) => setError(e.message));
+    api.report(id).then(setReport).catch((e) => {
+      if (!(e instanceof ApiError && e.status === 404)) setError(e.message);  // 404 = no completed run yet
+    });
+    api.runs(id).then(setRuns).catch(() => undefined);
+    api.reviews(id).then(setReviews).catch(() => undefined);
   }, [id]);
 
   useEffect(load, [load]);
@@ -76,7 +93,9 @@ export default function SourceDetail() {
             </span>
           </div>
           <div className="card-body stack">
-            <ProgressStepper live={live} />
+            <ProgressStepper live={live}
+              durations={report && report.run.id === live.runId
+                ? Object.fromEntries(report.agents.map((a) => [a.agent, a.durationMs])) : undefined} />
             {live.message && (
               <div className={`alert ${live.runStatus === "FAILED" ? "error" : "info"}`}>{live.message}</div>
             )}
@@ -85,7 +104,34 @@ export default function SourceDetail() {
             )}
           </div>
         </div>
-      ) : (
+      ) : null}
+
+      {report ? (
+        <>
+          {report.run.id !== live.runId && live.runId != null && (
+            <div className="alert info">Showing the report of run #{report.run.id}, the latest completed analysis.</div>
+          )}
+          <div className="report-top">
+            {report.readiness && <ScoreCard readiness={report.readiness} />}
+            <ReviewPanel sourceId={id} status={status} lastReview={report.lastReview} onReviewed={load} />
+          </div>
+          <div>
+            <div className="tabs" role="tablist">
+              {TABS.map((t) => (
+                <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? "active" : ""} onClick={() => setTab(t)}>
+                  {t}{t === "Artifacts" ? ` (${report.artifacts.length})` : t === "History" ? ` (${runs.length})` : ""}
+                </button>
+              ))}
+            </div>
+            <div className="tab-body">
+              {tab === "Quality" && report.quality && <QualityPanel quality={report.quality} readiness={report.readiness} />}
+              {tab === "Schema" && report.schema && <SchemaTable schema={report.schema} />}
+              {tab === "Artifacts" && <ArtifactList artifacts={report.artifacts} />}
+              {tab === "History" && <RunHistory runs={runs} reviews={reviews} />}
+            </div>
+          </div>
+        </>
+      ) : !hasRun && (
         <div className="card">
           <div className="empty">
             <h2>Not analyzed yet</h2>
